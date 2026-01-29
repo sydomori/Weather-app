@@ -1,4 +1,5 @@
 import { logMessage } from "./weather.app.js";
+import "../styles/weather.app.css";
 
 logMessage("Weather App Initialized");
 
