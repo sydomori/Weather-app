@@ -1,0 +1,8 @@
+.weather-card-2{
+ height: 470px;
+ width: 400px;
+ border-top-right-radius: 10px;
+ border-bottom-right-radius: 10px;
+ border: solid 2px rgb(200, 200, 200);
+ border-left: none;
+}

@@ -1,0 +1,63 @@
+.weather-card-1{
+  height: 520px;
+  width: 450px;
+  border-radius: 10px;
+  border: solid 2px rgb(200, 200, 200);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+.date-time-city{
+  border-radius: 10px;
+  border: solid 2px rgb(150, 150, 150);
+  height: 150px;
+  padding: 10px;
+}
+
+.temperature{
+  border-radius: 10px;
+  border: solid 2px rgb(150, 150, 150);
+  height: 200px;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: 20px;
+  justify-items: center;
+}
+
+.date, .time, .city{
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: none;
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
+  justify-content: center;
+}
+
+.date-time-city{
+  display:grid;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
+.date{
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.temperature div{
+  font-size: 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.weather-icon img{
+  height: 100px;
+  width: 100px;
+}
+
+.temp-value,.weather-description{
+  padding-left: 5px;
+}
