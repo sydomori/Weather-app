@@ -1,11 +1,13 @@
-import { logMessage } from "./weather.app.js";
 import "../styles/weather.app.css";
 import "../styles/weather.card.1.css";
 import "../styles/weather.card.2.css";
+import "../styles/modal.styles.css";
+import { ModalLogic } from "./modal.logic.js";
 
-logMessage("Weather App Initialized");
+console.log(ModalLogic);
 
-const button = document.querySelector(".weather-button");
-button.addEventListener("click", () => {
-  logMessage("Get Weather button clicked");
-});
+ModalLogic.init();
+
+
+
+
