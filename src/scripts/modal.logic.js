@@ -10,7 +10,7 @@ export const ModalLogic = {
   init : () => {
     ModalLogic.initDialog();
     ModalLogic.closeDialog();
-    ModalLogic.handleDialogClose();
+   // ModalLogic.handleDialogClose();
     ModalLogic.handleConfirm();
   },
 
@@ -26,13 +26,18 @@ export const ModalLogic = {
     });
   },
 
-  handleDialogClose : () => {
+  handleDialogClose : (onSubmit) => {
     dialog.addEventListener("close", () => {
       if(dialog.returnValue === "default"){
         console.log("Dialog closed with default value");
       } else{
         const location = input.value.trim();
         locationDisplay.textContent = capitalizeFirstLetter(location);
+        onSubmit(location);
+      }
+      //safety check before calling onSubmit
+      if (typeof onSubmit !== "function") {
+        console.error("onSubmit is not a function");
       }
       form.reset();
     });
