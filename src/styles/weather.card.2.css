@@ -3,13 +3,13 @@
  width: 400px;
  border-top-right-radius: 10px;
  border-bottom-right-radius: 10px;
- border: solid 2px rgb(200, 200, 200);
+ border: solid 2px rgb(25, 25, 25);
  border-left: none;
  display: grid;
  grid-template-rows: 1fr 3fr 1fr;
  gap: 10px;
  padding: 5px;
- background-color: rgb(61, 61, 61);
+ background-color: rgb(26, 26, 26);
 }
 
 .extra-info-div{
@@ -27,7 +27,7 @@
 }
 
 .day-1, .day-2, .day-3{
-  border: solid 2px rgb(120, 120, 120);
+  border: solid 2px rgb(244, 244, 244);
   border-radius: 5px;
   display: grid;
   grid-template-rows: 1fr 1fr 1fr;

@@ -2,24 +2,24 @@
   height: 520px;
   width: 450px;
   border-radius: 10px;
-  border: solid 2px rgb(200, 200, 200);
+  border: solid 2px rgb(32, 32, 32);
   display: grid;
   grid-template-rows: 1fr 1fr;
   gap: 10px;
   padding: 10px;
-  background-color: rgb(61, 61, 61);
+  background:no-repeat center/cover url('../images/background-image-5.jpg');
 }
 
 .date-time-city{
   border-radius: 10px;
-  border: solid 2px rgb(150, 150, 150);
+  border: solid 2px rgb(226, 226, 226);
   height: 150px;
   padding: 10px;
 }
 
 .temperature{
   border-radius: 10px;
-  border: solid 2px rgb(150, 150, 150);
+  border: solid 2px rgb(227, 227, 227);
   height: 200px;
   display: grid;
   grid-template-rows: 1fr 1fr 1fr;
@@ -29,7 +29,7 @@
 
 .date, .time, .city{
   font-size: 1.2rem;
-  color: white;
+  color: rgb(255, 255, 255);
   margin-bottom: none;
   display: flex;
   align-items: center;
