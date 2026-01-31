@@ -20,20 +20,23 @@
       </menu>
     </form>
   </dialog>
+
   <div class="main-container">
+
+    <div class="loading-spinner hidden"></div>
 
     <div class="weather-card-1">
       <div class="date-time-city">
-        <div class="date">Tuesday</div>
-        <div class="time">20-Jan-2026</div>
+        <div class="date">Today: <span class="date-today">20 Jan 2026</span></div>
+        <div class="time">00:00</div>
         <div class="city">Nairobi</div>
       </div>
       <div class="temperature">
         <div class="weather-icon">
-          <img src="icons/sunny_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon" />
+          <img class="weather-icon-img" src="icons/sunny_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon" />
         </div>
-        <div class="temp-value">25&#176;C</div>
-        <div class="weather-description">Sunny</div>
+        <div class="temp-value">--&#176;C</div>
+        <div class="weather-description">---</div>
       </div>
     </div>
     
@@ -42,15 +45,19 @@
       <div class="extra-info-div">
         <div class="humidity-div">
           <p class="condition">HUMIDITY</p>
-          <p>60%</p>
+          <p class="humidity-val">60%</p>
         </div>
         <div class="wind-div">
           <p class="condition">WIND</p>
-          <p>10 km/h</p>
+          <p class="wind-speed-val">10 km/h</p>
         </div>
         <div class="precipitation-div">
           <p class="condition">PRECIPITATION</p>
-          <p>20%</p>
+          <p class="precip-val">20%</p>
+        </div>
+        <div class="uv-index-div">
+          <p class="condition">UV INDEX</p>
+          <p class="uv-index-val">2</p>
         </div>
       </div>
 

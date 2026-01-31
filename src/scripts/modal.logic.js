@@ -28,36 +28,43 @@ export const ModalLogic = {
 
   handleDialogClose : (onSubmit) => {
     dialog.addEventListener("close", () => {
-      if(dialog.returnValue === "default"){
-        console.log("Dialog closed with default value");
-      } else{
-        const location = input.value.trim();
-        locationDisplay.textContent = capitalizeFirstLetter(location);
-        onSubmit(location);
+      const city = dialog.returnValue;
+      //value from dialogclose()
+
+      //if dialog was cancelled,return empty string
+
+      if(city === "cancel" || city === "") {
+        console.log("Dialog cancelled or empty input.");
+        return;
       }
-      //safety check before calling onSubmit
-      if (typeof onSubmit !== "function") {
+
+      locationDisplay.textContent = capitalizeFirstLetter(city);
+      if(typeof onSubmit === "function"){
+        onSubmit(city);
+      } else{
         console.error("onSubmit is not a function");
       }
       form.reset();
     });
+  
   },
 
   handleConfirm : () => {
     confirmButton.addEventListener("click", (event) => {
-      if (!input.value) {
-        event.preventDefault();
-        alert("Please enter a location.");
+      event.preventDefault();
+      const city = input.value.trim();
+      if (!city) {
+        alert("Please valid enter a location.");
       } else{
-        console.log(input.value);
-        dialog.close(input.value);
+        console.log("Confirm button clicked with city:", city);
+        dialog.close(city);
       }
     });
   }
 
 }
 
-function capitalizeFirstLetter(str) {
+export function capitalizeFirstLetter(str) {
   if (!str) return ''; // handles empty input
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }

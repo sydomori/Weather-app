@@ -4,9 +4,18 @@ import "../styles/weather.card.2.css";
 import "../styles/modal.styles.css";
 import { ModalLogic } from "./modal.logic.js";
 import { getWeatherData } from "./weather.app.js";
+import { handleWeather } from "./dom.logic.js";
+import { clearInput } from "./dom.logic.js";
+import { domLogic } from "./dom.logic.js";
 
-console.log(ModalLogic);
+document.addEventListener("DOMContentLoaded", () => {
+  // Initial weather fetch for default location
+  const defaultLocation = "Nairobi";
+  handleWeather(defaultLocation);
+  domLogic.updateLocation({address: defaultLocation});
+});
 
 ModalLogic.init();
 
-ModalLogic.handleDialogClose(getWeatherData);
+ModalLogic.handleDialogClose(handleWeather);
+
