@@ -30,10 +30,24 @@
   border: solid 2px rgb(244, 244, 244);
   border-radius: 5px;
   display: grid;
-  grid-template-rows: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
   align-items: center;
   justify-items: center;
   padding: 5px;
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.forecast-card:hover{
+  transform: scale(1.1);
+  cursor: pointer;
+  background: rgb(0, 42, 121);
+}
+
+.forecast-conditions{
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .weather-button{

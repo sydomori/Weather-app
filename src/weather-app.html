@@ -27,7 +27,10 @@
 
     <div class="weather-card-1">
       <div class="date-time-city">
-        <div class="date">Today: <span class="date-today">20 Jan 2026</span></div>
+        <div class="date date-day">
+          <span class="day-today">Sunday</span>
+          <span class="date-today">20 Jan 2026</span>
+        </div>
         <div class="time">00:00</div>
         <div class="city">Nairobi</div>
       </div>
@@ -35,7 +38,11 @@
         <div class="weather-icon">
           <img class="weather-icon-img" src="icons/sunny_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon" />
         </div>
-        <div class="temp-value">--&#176;C</div>
+        <div class="main-temp-func-container">
+          <div class="temp-value changeTemp">--&#176;F</div>
+          <button class="change-temp-button">&#176;C</button>
+        </div>
+        
         <div class="weather-description">---</div>
       </div>
     </div>
@@ -63,28 +70,31 @@
 
       <div class="next-days-div">
 
-        <div class="day-1">
+        <div class="day-1 forecast-card">
           <div class="icon">
-            <img src="icons/cloud_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon" />
+            <img class="forecast-icon" src="icons/cloud_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon" />
           </div>
-          <div class="day">TUE</div>
-          <div class="temp">23&#176;C</div>
+          <div class="day forecast-date">TUE</div>
+          <div class="temp forecast-temp changeTemp">23&#176;C</div>
+          <div class="conditions forecast-conditions">Cloudy</div>
         </div>
 
-        <div class="day-2">
+        <div class="day-2 forecast-card">
           <div class="icon">
-            <img src="icons/rainy_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon">
+            <img class="forecast-icon" src="icons/rainy_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon">
           </div>
-          <div class="day">WED</div>
-          <div class="temp">20&#176;C</div>
+          <div class="day forecast-date">WED</div>
+          <div class="temp forecast-temp changeTemp">20&#176;C</div>
+          <div class="conditions forecast-conditions">Rainy</div>
         </div>
 
-        <div class="day-3">
+        <div class="day-3 forecast-card">
           <div class="icon">
-            <img src="icons/sunny_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon">
+            <img class="forecast-icon" src="icons/sunny_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="weather icon">
           </div>
-          <div class="day">THUR</div>
-          <div class="temp">25&#176;C</div>
+          <div class="day forecast-date changeTemp">THUR</div>
+          <div class="temp forecast-temp">25&#176;C</div>
+          <div class="conditions forecast-conditions">Sunny</div>
         </div>
         
       </div>

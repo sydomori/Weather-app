@@ -18,7 +18,9 @@
 }
 
 .date-today{
-  margin-left: 10px;
+  margin-left: 0;
+  font-weight: normal;
+  font-size: 1.2rem;
 }
 
 .temperature{
@@ -31,6 +33,7 @@
   justify-items: flex-start;
 }
 
+
 .date, .time, .city{
   font-size: 1.2rem;
   color: #f3f5f8;
@@ -41,6 +44,7 @@
   justify-content: flex-start;
 }
 
+
 .date-time-city{
   display:grid;
   grid-template-rows: 1fr 1fr 1fr;
@@ -49,6 +53,30 @@
 .date{
   font-weight: bold;
   font-size: 25px;
+  display: grid;
+  grid-template-rows: 2fr 1fr;
+  justify-content: flex-start;
+}
+
+.main-temp-func-container{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.change-temp-button{
+  border: none;
+  border-radius: 20px;
+  background-color: #0B3C5D;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+  width: 50px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .temperature div{

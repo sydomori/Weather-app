@@ -2,6 +2,28 @@ import { ModalLogic } from "./modal.logic";
 import { getWeatherData } from "./weather.app";
 import { capitalizeFirstLetter } from "./modal.logic";
 
+let weatherData = null;
+
+export function getDayName (dateString){
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', { weekday: 'long' });
+}
+
+function getCelciusTemp(temp){
+  return (temp - 32) * (5/9);
+}
+
+function getfarenheitTemp(temp){
+  return (temp * (9/5)) + 32;
+}
+
+function changeTemp(temp){
+  if(temp === "C"){
+
+  }
+
+}
+
 export const handleWeather = async(location)=>{
   /*
   const weatherData = await getWeatherData(location);
@@ -15,9 +37,11 @@ export const handleWeather = async(location)=>{
   try{
     domLogic.showLoadingSpinner();
 
-    const weatherData = await getWeatherData(location);
+    weatherData = await getWeatherData(location);
 
-    domLogic.updateAll(weatherData);
+    domLogic.updateAll(weatherData.cleanData);
+    domLogic.updateForecast(weatherData.forecastData);
+
   } catch (error) {
     console.error("Error fetching weather data:", error);
     alert("Failed to fetch weather data. Please try again later.");
@@ -26,9 +50,11 @@ export const handleWeather = async(location)=>{
   }
 }
 
-export const extractWeatherData =(data)=>{
+
+export const extractWeatherData = (data) =>{
  return{
   address:data.address,
+  day: getDayName(data.days[0].datetime),
   date: data.days[0].datetime,
   time: data.currentConditions.datetime,
   temp: data.currentConditions.temp,
@@ -39,6 +65,18 @@ export const extractWeatherData =(data)=>{
   precipitation: data.currentConditions.precip,
   uvIndex: data.currentConditions.uvindex
  }
+}
+
+export const extractForecastData = (data) => {
+  return data.days.slice(1,4).map(day => ({
+    day: getDayName(day.datetime),
+    date: day.datetime,
+    temp: day.temp,
+    conditions: day.conditions,
+    iconUrl: getIconUrl(day.icon),
+    precipitation: day.precip,
+    uvIndex: day.uvindex
+  }));
 }
 
 export const clearInput = () => {
@@ -56,6 +94,10 @@ export const domLogic = {
     const timeDisplay = document.querySelector(".time");
     dateDisplay.textContent = weather.date;
     timeDisplay.textContent = weather.time;
+  },
+  updateDay: (weather) => {
+    const dayDisplay = document.querySelector(".day-today");
+    dayDisplay.textContent = weather.day;
   },
   updateTemperature: (weather) => {
     const tempDisplay = document.querySelector(".temp-value");
@@ -108,7 +150,22 @@ export const domLogic = {
     domLogic.updatePrecipitation(weather);
     domLogic.updateUvIndex(weather);
     domLogic.updateIcon(weather);
+    domLogic.updateDay(weather);
 
+  },
+  updateForecast : (forecast)=>{
+    const forecastCards = document.querySelectorAll(".forecast-card");
+    forecastCards.forEach((card,index)=>{
+      const date = card.querySelector(".forecast-date");
+      const temp = card.querySelector(".forecast-temp");
+      const conditions = card.querySelector(".forecast-conditions");
+      const icon = card.querySelector(".forecast-icon");
+      date.textContent = forecast[index].day;
+      temp.textContent = `${forecast[index].temp}°F`;
+      conditions.textContent = forecast[index].conditions;
+      icon.src = forecast[index].iconUrl;
+      icon.alt = forecast[index].conditions;
+    })
   }
 
 }
