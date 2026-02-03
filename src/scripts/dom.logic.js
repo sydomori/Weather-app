@@ -3,26 +3,39 @@ import { getWeatherData } from "./weather.app";
 import { capitalizeFirstLetter } from "./modal.logic";
 
 let weatherData = null;
+let currentUnit = "C";
+let lastWeatherData = null;
+
+const tempButton = document.querySelector(".change-temp-button");
+tempButton.addEventListener("click", () => {
+  currentUnit = currentUnit === "C" ? "F" : "C";
+  updateButnUnit();
+  if(lastWeatherData){
+    domLogic.updateAll(lastWeatherData.cleanData, currentUnit);
+    domLogic.updateForecast(lastWeatherData.forecastData, currentUnit);
+  }
+})
+
+export function updateButnUnit(){
+  if(currentUnit === "C"){
+    tempButton.textContent = "°F";
+  }else{
+    tempButton.textContent = "°C";
+  }
+}
+
+function toCelcius(f){
+  return ((f - 32) * 5) / 9;
+}
 
 export function getDayName (dateString){
   const date = new Date(dateString);
   return date.toLocaleDateString('en-US', { weekday: 'long' });
 }
 
-function getCelciusTemp(temp){
-  return (temp - 32) * (5/9);
-}
 
-function getfarenheitTemp(temp){
-  return (temp * (9/5)) + 32;
-}
 
-function changeTemp(temp){
-  if(temp === "C"){
 
-  }
-
-}
 
 export const handleWeather = async(location)=>{
   /*
@@ -39,8 +52,10 @@ export const handleWeather = async(location)=>{
 
     weatherData = await getWeatherData(location);
 
-    domLogic.updateAll(weatherData.cleanData);
-    domLogic.updateForecast(weatherData.forecastData);
+    lastWeatherData = weatherData;
+
+    domLogic.updateAll(weatherData.cleanData, currentUnit);
+    domLogic.updateForecast(weatherData.forecastData, currentUnit);
 
   } catch (error) {
     console.error("Error fetching weather data:", error);
@@ -57,7 +72,8 @@ export const extractWeatherData = (data) =>{
   day: getDayName(data.days[0].datetime),
   date: data.days[0].datetime,
   time: data.currentConditions.datetime,
-  temp: data.currentConditions.temp,
+  tempC: toCelcius(data.currentConditions.temp),
+  tempF: data.currentConditions.temp,
   windspeed: data.currentConditions.windspeed,
   humidity: data.currentConditions.humidity,
   conditions: data.currentConditions.conditions,
@@ -71,7 +87,8 @@ export const extractForecastData = (data) => {
   return data.days.slice(1,4).map(day => ({
     day: getDayName(day.datetime),
     date: day.datetime,
-    temp: day.temp,
+    tempC: toCelcius(day.temp),
+    tempF: day.temp,
     conditions: day.conditions,
     iconUrl: getIconUrl(day.icon),
     precipitation: day.precip,
@@ -99,9 +116,16 @@ export const domLogic = {
     const dayDisplay = document.querySelector(".day-today");
     dayDisplay.textContent = weather.day;
   },
-  updateTemperature: (weather) => {
+  updateTemperature: (weather,unit) => {
     const tempDisplay = document.querySelector(".temp-value");
-    tempDisplay.textContent = `${weather.temp}°F`;
+    const temp = unit === "C" ? weather.tempC : weather.tempF;
+
+    if (unit === "C") {
+      tempDisplay.textContent = `${weather.tempC}°C`;
+    } else {
+      tempDisplay.textContent = `${weather.tempF}°F`;
+    }
+    tempDisplay.textContent = `${Math.round(temp)}°${unit}`;
   },
   updateHumidity: (weather) => {
     const humidityDisplay = document.querySelector(".humidity-val");
@@ -143,7 +167,7 @@ export const domLogic = {
   updateAll : (weather)=>{
     domLogic.updateLocation(weather);
     domLogic.updateDateTime(weather);
-    domLogic.updateTemperature(weather);
+    domLogic.updateTemperature(weather,currentUnit);
     domLogic.updateDescription(weather);
     domLogic.updateHumidity(weather);
     domLogic.updateWindSpeed(weather);
@@ -153,15 +177,22 @@ export const domLogic = {
     domLogic.updateDay(weather);
 
   },
-  updateForecast : (forecast)=>{
+  updateForecast : (forecast,unit)=>{
     const forecastCards = document.querySelectorAll(".forecast-card");
     forecastCards.forEach((card,index)=>{
+      const dayData = forecast[index]
+      if(!dayData) return;
+
       const date = card.querySelector(".forecast-date");
       const temp = card.querySelector(".forecast-temp");
       const conditions = card.querySelector(".forecast-conditions");
       const icon = card.querySelector(".forecast-icon");
       date.textContent = forecast[index].day;
-      temp.textContent = `${forecast[index].temp}°F`;
+
+      //choose temp based on unit
+      const temprature = unit === "C" ? dayData.tempC : dayData.tempF;
+
+      temp.textContent = `${Math.round(temprature)}°${unit}`;
       conditions.textContent = forecast[index].conditions;
       icon.src = forecast[index].iconUrl;
       icon.alt = forecast[index].conditions;

@@ -7,6 +7,9 @@ import { getWeatherData } from "./weather.app.js";
 import { handleWeather } from "./dom.logic.js";
 import { clearInput } from "./dom.logic.js";
 import { domLogic } from "./dom.logic.js";
+import { updateButnUnit } from "./dom.logic.js";
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   // Initial weather fetch for default location
@@ -14,6 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
   handleWeather(defaultLocation);
   domLogic.updateLocation({address: defaultLocation});
 });
+
+updateButnUnit();
 
 ModalLogic.init();
 
